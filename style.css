@@ -1,0 +1,117 @@
+/* =========================================================
+   Whitepace — Bootstrap theme overrides
+   Per task requirements: Bootstrap only, custom CSS kept to the
+   absolute minimum — only what Bootstrap utilities cannot do.
+   ========================================================= */
+
+/* 1) Brand palette: remap Bootstrap's own theme colors so every
+      existing Bootstrap class (btn-primary, bg-dark, text-warning,
+      bg-light, navbar-dark, etc.) automatically renders in brand
+      colors. This is the Bootstrap-recommended way to theme — no
+      new classes are introduced. */
+:root,
+[data-bs-theme="light"] {
+  --bs-primary: #4F9CF9;
+  --bs-primary-rgb: 79, 156, 249;
+  --bs-primary-text-emphasis: #1f5fb8;
+  --bs-warning: #FFE492;
+  --bs-warning-rgb: 255, 228, 146;
+  --bs-dark: #043873;
+  --bs-dark-rgb: 4, 56, 115;
+  --bs-light: #C4DEFD;
+  --bs-light-rgb: 196, 222, 253;
+  --bs-body-color: #1F2329;
+  --bs-body-font-family: 'Inter', sans-serif;
+  --bs-link-color: #4F9CF9;
+  --bs-link-hover-color: #2f7fe0;
+  --bs-border-radius: 0.5rem;
+  --bs-border-radius-lg: 0.75rem;
+}
+
+/* 2) Bootstrap ships one font stack; the design pairs a display
+      face (Poppins) with a body face (Inter). No utility class
+      exists for "second font family", so this is necessary. */
+h1, h2, h3, h4, .navbar-brand {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+}
+
+/* btn-warning's auto text color is dark already via Bootstrap's
+   color-contrast function, but pin it to the navy brand tone */
+.btn-warning { color: var(--bs-dark); }
+.btn-warning:hover { color: var(--bs-dark); }
+
+/* 3) Highlighter-stroke under headline words: this hand-drawn
+      underline accent has no Bootstrap utility equivalent. Width/
+      position are tuned per heading with inline custom properties. */
+.mark { position: relative; z-index: 1; }
+.mark::after {
+  content: "";
+  position: absolute;
+  left: var(--mark-left, 0);
+  bottom: -0.05em;
+  height: 0.25em;
+  width: var(--mark-w, 50%);
+  background-color: var(--mark-color, var(--bs-warning));
+  border-radius: 50% 50% 40% 60% / 60% 60% 40% 40%;
+  z-index: -1;
+}
+
+/* 4) Bootstrap's spacing scale stops at 3rem (py-5). The design's
+      full-bleed sections need a taller rhythm than that ceiling. */
+.section-py { padding-top: 6rem; padding-bottom: 6rem; }
+@media (max-width: 767.98px) {
+  .section-py { padding-top: 3.25rem; padding-bottom: 3.25rem; }
+}
+
+/* 5) Dashed circular rings used in the orbit illustration —
+      Bootstrap has no dashed-border or ring utility. */
+.ring-dashed {
+  border: 1.5px dashed var(--bs-light);
+  border-radius: 50%;
+}
+
+/* 6) Dashed connector lines for the network illustration —
+      same reasoning as above, applied to straight lines. */
+.line-dashed {
+  border-top: 1.5px dashed #5C8FC9;
+}
+
+/* 7) Carousel indicators recolored to brand palette (Bootstrap's
+      defaults are plain white/black bars). */
+.carousel-indicators [data-bs-target] {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--bs-light);
+  opacity: 1;
+}
+.carousel-indicators .active { background-color: var(--bs-dark); }
+
+/* 8) Pricing card lift on the featured plan — a visual emphasis
+      with no direct Bootstrap class. */
+.card-featured { transform: translateY(-1.25rem); }
+@media (max-width: 991.98px) { .card-featured { transform: none; } }
+
+/* Dropdown menus: dark background to match pricing card and improve readability */
+.navbar .dropdown-menu {
+      background-color: #1f2329; /* dark, matches --bs-body-color */
+      color: #ffffff;
+      border: 0;
+}
+.navbar .dropdown-menu .dropdown-item {
+      color: #ffffff;
+}
+.navbar .dropdown-menu .dropdown-item:hover,
+.navbar .dropdown-menu .dropdown-item:focus {
+      background-color: rgba(255,255,255,0.06);
+      color: #ffffff;
+}
+.navbar .dropdown-menu .dropdown-divider {
+      border-color: rgba(255,255,255,0.06);
+}
+
+/* Keep any buttons or links inside dropdowns readable */
+.navbar .dropdown-menu a.btn {
+      color: #fff;
+}
